@@ -202,4 +202,14 @@ let installEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefa
 if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineStatus').textContent='오프라인 학습 준비가 완료되었어요. 이 기기에서 다시 열 수 있습니다.';}).catch(()=>{$('offlineStatus').textContent='오프라인 저장을 완료하지 못했어요. HTML 파일을 내려받아 사용해 주세요.';});});}
 window.addEventListener('hashchange',()=>{if('speechSynthesis'in window&&speechSynthesis.speaking)speechSynthesis.cancel();render();window.scrollTo({top:0});});applySettings();render();if(!storageOK)notify('저장된 기록을 읽지 못했어요. 설정에서 백업을 확인해 주세요.');
 </script>
+<!-- english-hub: 영어 공부 대시보드로 가는 링크 + "열어 본 날" 기록 (대시보드가 읽음) -->
+<script>(function(){var A='opic-study',H='https://gywn000929-bot.github.io/english-hub/';
+try{var K='hub_seen',o=JSON.parse(localStorage.getItem(K)||'{}'),d=new Date(),p=function(n){return String(n).padStart(2,'0')},
+t=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()),c=new Date(d-120*864e5),cut=c.getFullYear()+'-'+p(c.getMonth()+1)+'-'+p(c.getDate());
+(o[A]=o[A]||{})[t]=1;for(var a in o)for(var k in o[a])if(k<cut)delete o[a][k];localStorage.setItem(K,JSON.stringify(o))}catch(e){}
+if(window.top!==window.self)return;
+function add(){if(document.getElementById('hub-back'))return;var l=document.createElement('a');l.id='hub-back';l.href=H;l.textContent='대시보드';l.title='영어 공부 대시보드로';
+l.style.cssText='position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483000;writing-mode:vertical-rl;font:600 10px/1 Pretendard,-apple-system,"Malgun Gothic",sans-serif;letter-spacing:.08em;color:#fff;background:rgba(30,36,52,.55);padding:9px 3px 9px 2px;border-radius:0 10px 10px 0;text-decoration:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)';l.onmouseenter=function(){l.style.background='rgba(30,36,52,.85)'};l.onmouseleave=function(){l.style.background='rgba(30,36,52,.55)'};document.body.appendChild(l)}
+if(document.body)add();else document.addEventListener('DOMContentLoaded',add)})();</script>
+<style media="print">#hub-back{display:none!important}</style>
 </body></html>
